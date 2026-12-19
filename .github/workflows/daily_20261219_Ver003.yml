@@ -2,7 +2,11 @@ name: daily-update
 on:
   schedule:
     - cron: "0 21 * * *"   # 毎朝 6:00 JST
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      jnet_pages:
+        description: J-Net21の一覧を最大何ページ読むか（初回の取り込みは多めに）
+        default: "30"
 permissions:
   contents: write
   pages: write
@@ -13,6 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -24,7 +29,8 @@ jobs:
       - name: 補助金を取得してサイト生成
         env:
           SITE_URL: https://zv374499-cloud.github.io/hojokin-alert
-        run: python3 jgrants_alert_20261219_Ver002.py
+          JNET_MAX_PAGES: ${{ inputs.jnet_pages || '30' }}
+        run: python3 jgrants_alert_20261219_Ver003.py
       - name: データを保存（新着判定用）
         run: |
           git config user.name "github-actions[bot]"

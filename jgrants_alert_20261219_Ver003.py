@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""補助金 新着アラート Ver002（Ver002: 全国扱いでもタイトルの地名から地域を推定）
+"""補助金 新着アラート Ver003（Ver002: タイトルの地名から地域を推定 / Ver003: 中小機構J-Net21から県・市町村の補助金も収集）
 jGrants公開API（デジタル庁）から受付中の補助金を毎日取得し、
  - data/subsidies.json   … 全件（前回との差分で「新着」判定）
  - site/index.html       … 都道府県・業種・キーワードで絞れる一覧ページ（新着・締切順）
  - site/rss/<都道府県>.xml … 都道府県別の新着RSS（無料版のアラート）
 を作る。サーバ不要。GitHub Actions等で毎朝動かせば勝手に更新される。
-使い方:  python3 jgrants_alert_20261219_Ver002.py          # 本番API
-        python3 jgrants_alert_20261219_Ver002.py --mock   # サンプルデータで動作確認
+使い方:  python3 jgrants_alert_20261219_Ver003.py          # 本番API
+        python3 jgrants_alert_20261219_Ver003.py --mock   # サンプルデータで動作確認
 """
-import json, os, sys, time, html, datetime, urllib.request, urllib.parse
+import json, os, re, sys, time, html, datetime, urllib.request, urllib.parse
 from pathlib import Path
 
 API = "https://api.jgrants-portal.go.jp/exp/v1/public"
@@ -32,6 +32,77 @@ def get(path, params=None):
         except Exception as e:
             if i == 2: raise
             time.sleep(3 * (i + 1))
+
+JN = "https://j-net21.smrj.go.jp"
+UA = "hojokin-alert/0.3 (+https://github.com/zv374499-cloud/hojokin-alert)"
+
+def get_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception:
+            if i == 2: raise
+            time.sleep(5 * (i + 1))
+
+def jdate(t):
+    """'2027年1月29日' / '令和9年1月29日' → '2027-01-29'"""
+    m = re.search(r"(令和|R)?\s*(\d{1,4})年\s*(\d{1,2})月\s*(\d{1,2})日", t or "")
+    if not m:
+        m2 = re.search(r"(令和|R)?\s*(\d{1,4})年\s*(\d{1,2})月末", t or "")
+        if not m2: return ""
+        y = int(m2[2]) + (2018 if m2[1] else 0); mo = int(m2[3])
+        nxt = datetime.date(y + (mo == 12), mo % 12 + 1, 1)
+        return (nxt - datetime.timedelta(days=1)).isoformat()
+    y = int(m[2]) + (2018 if m[1] else 0)
+    return f"{y:04d}-{int(m[3]):02d}-{int(m[4]):02d}"
+
+def jn_item(id_, title, region, published, end, org, cat):
+    t = re.sub(r"^【[^】]*】(補助金・助成金|融資|補助金・助成金・融資)?：?", "", title).strip("「」 ")
+    return {"id": "jn-" + id_, "title": t, "target_area_search": region or "全国", "subsidy_max_limit": 0,
+            "acceptance_end_datetime": end, "institution_name": org, "_purpose": cat, "_industry": "",
+            "_url": f"{JN}/snavi/articles/{id_}", "_published": published, "_src": "jnet21"}
+
+def fetch_jnet(known, max_pages):
+    """J-Net21 支援情報ヘッドライン（補助金・助成金・融資）。RSS＋検索結果の新着順ページを、既知の記事に当たるまで読む。"""
+    found = {}
+    try:
+        x = get_text(f"{JN}/snavi/support/support.xml")
+        for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+            g = lambda k: (re.search(rf"<{k}>(.*?)</{k}>", it, re.S) or [None, ""])[1]
+            id_ = re.search(r"articles/(\d+)", g("link"))
+            if not id_: continue
+            d = re.sub(r"<!\[CDATA\[|\]\]>", "", g("description"))
+            lab = re.search(r"<rdf:label>(.*?)</rdf:label>", it)
+            org = re.search(r"^【([^】]*)】", html.unescape(g("title")))
+            found["jn-" + id_[1]] = jn_item(id_[1], html.unescape(g("title")), lab[1] if lab else "",
+                g("dc:date")[:10], jdate((re.search(r"(申請期限|募集期間|受付期間)[：:]([^\n]*)", d) or [None, "", ""])[2].split("～")[-1]),
+                org[1] if org else "", "")
+    except Exception as e:
+        print("J-Net21 RSS失敗", e)
+    stale = 0
+    for page in range(1, max_pages + 1):
+        try:
+            s = get_text(f"{JN}/snavi2/results.php?search_exec=1&category=2&page={page}&sort=publish_date_default&period=1&displaysort=DESC&displaycount=10")
+        except Exception as e:
+            print("J-Net21 一覧失敗", page, e); break
+        arts = re.findall(r'<article class="pickup-item">(.*?)</article>', s, re.S)
+        if not arts: break
+        fresh = 0
+        for a in arts:
+            g = lambda k: html.unescape((re.search(k + r'="([^"]*)"', a) or [None, ""])[1])
+            id_ = g("data-id")
+            if not id_: continue
+            per = re.search(r"募集期間：</dt>\s*<dd>([^<]*)", a); org = re.search(r"実施機関：</dt>\s*<dd>([^<]*)", a)
+            key = "jn-" + id_
+            if key not in known: fresh += 1
+            found.setdefault(key, jn_item(id_, g("data-title"), g("data-region"), jdate(g("data-date")),
+                jdate((per[1] if per else "").split("～")[-1]), org[1].strip() if org else "", g("data-category")))
+        stale = stale + 1 if fresh == 0 else 0
+        if stale >= 2: break  # 2ページ続けて既知の記事だけ＝追いついた
+        time.sleep(2)
+    return found
 
 def fetch_all():
     found = {}
@@ -70,6 +141,7 @@ def main():
     db = json.loads(db_path.read_text("utf-8")) if db_path.exists() else {}
     today = datetime.datetime.now(JST).date().isoformat()
     current = mock() if use_mock else fetch_all()
+    jn = {} if use_mock else fetch_jnet(db, int(os.environ.get("JNET_MAX_PAGES", "30")))
 
     for sid, s in current.items():
         rec = db.get(sid)
@@ -85,7 +157,14 @@ def main():
         rec.update({k: v for k, v in s.items()}); rec["active"] = True
         db[sid] = {**db.get(sid, {}), **rec}
     for sid in db:
-        if sid not in current: db[sid]["active"] = False
+        if sid not in current and not sid.startswith("jn-"): db[sid]["active"] = False
+    for sid, s in jn.items():
+        rec = db.get(sid, {"first_seen": today}); rec.update(s); db[sid] = rec
+    for sid, rec in db.items():
+        if sid.startswith("jn-"):  # 締切が過ぎたもの、締切不明で掲載から90日超のものは非表示
+            end = rec.get("acceptance_end_datetime") or ""
+            pub = rec.get("_published") or rec["first_seen"]
+            rec["active"] = (end >= today) if end else (pub >= (datetime.date.fromisoformat(today) - datetime.timedelta(days=90)).isoformat())
     db_path.write_text(json.dumps(db, ensure_ascii=False, indent=1), "utf-8")
 
     active = [s for s in db.values() if s.get("active")]
@@ -122,6 +201,7 @@ def build_rss(active):
             f"<link>{SITE_URL}</link><description>jGrants掲載の受付中補助金</description>{x}</channel></rss>", "utf-8")
 
 def jst_date(v):
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v or "")): return v
     try: return datetime.datetime.fromisoformat(str(v).replace("Z", "+00:00")).astimezone(JST).date().isoformat()
     except Exception: return str(v or "")[:10]
 
@@ -134,8 +214,8 @@ def build_site(active, today):
     rows = [{"id": s["id"], "t": s.get("title", ""), "a": areas(s) if len(areas(s)) < 47 else ["全国"],
              "m": s.get("subsidy_max_limit") or 0, "e": jst_date(s.get("acceptance_end_datetime")),
              "n": s["first_seen"] == today, "f": s["first_seen"], "i": s.get("_industry", ""), "p": s.get("_purpose", ""),
-             "o": s.get("institution_name", ""), "u": link(s)} for s in active]
-    tpl = (BASE / "template_20261219_Ver002.html").read_text("utf-8")
+             "o": s.get("institution_name") or "", "u": link(s), "s": s.get("_src", "jgrants")} for s in active]
+    tpl = (BASE / "template_20261219_Ver003.html").read_text("utf-8")
     out = tpl.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)).replace("{{UPDATED}}", today)
     (SITE / "index.html").write_text(out, "utf-8")
 
