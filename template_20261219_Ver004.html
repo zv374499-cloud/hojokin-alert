@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>あなたの地域で今使える補助金・助成金 | 毎朝自動更新</title>
-<meta name="description" content="国の補助金ポータル（jGrants）に掲載された受付中の補助金を、都道府県・業種で絞り込み。新着と締切間近がすぐ分かります。毎朝自動更新。">
+<link rel="canonical" href="https://zv374499-cloud.github.io/hojokin-alert/">
+<meta name="description" content="国・都道府県・市町村の受付中の補助金・助成金を、都道府県・業種で絞り込み。新着と締切間近がすぐ分かります。毎朝自動更新。">
 <style>
 :root{--bg:#fcfcfc;--card:#fff;--tx:#1f1f1f;--tx2:#6b6b6b;--ln:#e3e3e3;--ac:#257de0;--new:#00b894;--warn:#b45309}
 @media (prefers-color-scheme:dark){:root{--bg:#191919;--card:#222;--tx:#efefef;--tx2:#9c9c9c;--ln:#3a3a3a;--ac:#338ced;--new:#00a888;--warn:#f2a600}}
@@ -19,10 +20,13 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px;vertical-align:2px}
 .b-new{background:var(--new);color:#fff}.b-loc{background:var(--ac);color:#fff}.b-due{border:1px solid var(--warn);color:var(--warn)}
 .cta{background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:14px;margin:18px 0;font-size:14px}
+.prefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:10px 0 18px}.prefs a{display:flex;justify-content:space-between;gap:4px;padding:6px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);text-decoration:none;font-size:14px}.prefs a:hover{border-color:var(--ac)}.prefs small{color:var(--tx2)}
 .cta b{color:var(--ac)}footer{font-size:12px;color:var(--tx2);margin-top:30px}
 </style></head><body><main>
 <h1>あなたの地域で今使える補助金</h1>
 <p class="sub">国の補助金ポータル（jGrants）と中小機構J-Net21から、国・県・市町村の補助金を毎朝自動で集めています。最終更新：{{UPDATED}}</p>
+<h2 style="font-size:15px;margin:0">都道府県別のページ<span style="font-weight:400;color:var(--tx2);font-size:12px">（数字は地域限定の件数）</span></h2>
+<nav class="prefs"><!--PREFLINKS--></nav>
 <div class="filters">
 <label>都道府県<select id="pref"><option value="">すべて</option></select></label>
 <label>業種・目的<input type="text" id="ind" placeholder="例：製造、IT、販路"></label>
