@@ -217,7 +217,7 @@ def build_site(active, today):
              "n": s["first_seen"] == today, "f": s["first_seen"], "i": s.get("_industry", ""), "p": s.get("_purpose", ""),
              "o": s.get("institution_name") or "", "u": link(s), "s": s.get("_src", "jgrants")} for s in active]
     tpl = (BASE / "template_20261219_Ver004.html").read_text("utf-8")
-    out = tpl.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)).replace("{{UPDATED}}", today)
+    out = tpl.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)).replace("{{UPDATED}}", today).replace("{{SITE}}", SITE_URL)
     (SITE / "index.html").write_text(out, "utf-8")
 
 SLUG = ["hokkaido","aomori","iwate","miyagi","akita","yamagata","fukushima","ibaraki","tochigi","gunma","saitama","chiba","tokyo","kanagawa",
