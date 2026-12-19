@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""補助金 新着アラート Ver003（Ver002: タイトルの地名から地域を推定 / Ver003: 中小機構J-Net21から県・市町村の補助金も収集）
+"""補助金 新着アラート Ver004（Ver004: 都道府県別の静的ページ・sitemap.xml・robots.txt を生成して検索に載せる / Ver002: タイトルの地名から地域を推定 / Ver003: 中小機構J-Net21から県・市町村の補助金も収集）
 jGrants公開API（デジタル庁）から受付中の補助金を毎日取得し、
  - data/subsidies.json   … 全件（前回との差分で「新着」判定）
  - site/index.html       … 都道府県・業種・キーワードで絞れる一覧ページ（新着・締切順）
@@ -171,6 +171,7 @@ def main():
     new = [s for s in active if s["first_seen"] == today]
     build_site(active, today)
     build_rss(active)
+    build_pref_pages(active, today)
     print(f"受付中 {len(active)}件 / 本日の新着 {len(new)}件 → {SITE/'index.html'}")
 
 # 政令市・中核市など → 都道府県（タイトルに県名がない市の案件用）
@@ -215,9 +216,58 @@ def build_site(active, today):
              "m": s.get("subsidy_max_limit") or 0, "e": jst_date(s.get("acceptance_end_datetime")),
              "n": s["first_seen"] == today, "f": s["first_seen"], "i": s.get("_industry", ""), "p": s.get("_purpose", ""),
              "o": s.get("institution_name") or "", "u": link(s), "s": s.get("_src", "jgrants")} for s in active]
-    tpl = (BASE / "template_20261219_Ver003.html").read_text("utf-8")
+    tpl = (BASE / "template_20261219_Ver004.html").read_text("utf-8")
     out = tpl.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)).replace("{{UPDATED}}", today)
     (SITE / "index.html").write_text(out, "utf-8")
+
+SLUG = ["hokkaido","aomori","iwate","miyagi","akita","yamagata","fukushima","ibaraki","tochigi","gunma","saitama","chiba","tokyo","kanagawa",
+ "niigata","toyama","ishikawa","fukui","yamanashi","nagano","gifu","shizuoka","aichi","mie","shiga","kyoto","osaka","hyogo","nara",
+ "wakayama","tottori","shimane","okayama","hiroshima","yamaguchi","tokushima","kagawa","ehime","kochi","fukuoka","saga","nagasaki","kumamoto",
+ "oita","miyazaki","kagoshima","okinawa"]
+NATIONAL_MAX = 60  # 県ページに載せる全国対象の件数（残りは一覧ページへ誘導）
+
+def item_html(s, today, local):
+    e = jst_date(s.get("acceptance_end_datetime")); m = s.get("subsidy_max_limit") or 0
+    b = ('<span class="badge b-new">新着</span>' if s["first_seen"] == today else "") + ('<span class="badge b-loc">地域限定</span>' if local else "")
+    if e:
+        dl = (datetime.date.fromisoformat(e) - datetime.date.fromisoformat(today)).days
+        if 0 <= dl <= 14: b += f'<span class="badge b-due">締切まで{dl}日</span>'
+    meta = [f"締切 {html.escape(e) if e else '要確認'}"] + ([f"上限 {int(m):,}円"] if m else []) + \
+           ([html.escape(s["institution_name"])] if s.get("institution_name") else []) + \
+           [f"掲載 {s['first_seen']}", "出典：" + ("中小機構 J-Net21" if s.get("_src") == "jnet21" else "jGrants")]
+    return (f'<li class="item">{b}<a href="{html.escape(link(s))}" target="_blank" rel="noopener">{html.escape(s.get("title",""))}</a>'
+            f'<div class="meta">{"".join(f"<span>{x}</span>" for x in meta)}</div></li>')
+
+def build_pref_pages(active, today):
+    """都道府県ごとの静的ページ（中身をHTMLに直接書く＝検索エンジンが読める）＋ sitemap.xml / robots.txt"""
+    tpl = (BASE / "template_pref_20261219_Ver004.html").read_text("utf-8")
+    ym = f"{today[:4]}年{int(today[5:7])}月"
+    order = lambda s: (s.get("first_seen", ""), )
+    nav = "".join(f'<a href="../{g}/">{stem(q)}</a>' for q, g in zip(PREFS, SLUG))
+    urls = [f"{SITE_URL}/"]
+    counts = {}
+    for p, slug in zip(PREFS, SLUG):
+        loc = sorted([s for s in active if len(areas(s)) < 47 and p in areas(s)], key=order, reverse=True)
+        nat = sorted([s for s in active if len(areas(s)) >= 47], key=order, reverse=True)
+        new = sum(1 for s in loc + nat if s["first_seen"] == today)
+        counts[p] = len(loc)
+        soon = sorted([s for s in loc if jst_date(s.get("acceptance_end_datetime"))], key=lambda s: jst_date(s.get("acceptance_end_datetime")))[:3]
+        desc_ = (f"{p}内の自治体・支援機関が募集中の補助金・助成金{len(loc)}件と、{p}の事業者も使える国の補助金を毎朝自動で更新。"
+                 + (f"締切が近いもの：{'、'.join(s.get('title','')[:30] for s in soon)}。" if soon else ""))
+        rep = {"{{PREF}}": p, "{{STEM}}": stem(p), "{{SLUG}}": slug, "{{YM}}": ym, "{{UPDATED}}": today, "{{SITE}}": SITE_URL,
+               "{{NLOC}}": str(len(loc)), "{{NNAT}}": str(len(nat)), "{{NNEW}}": str(new), "{{DESC}}": html.escape(desc_[:160]),
+               "{{PREF_Q}}": urllib.parse.quote(p), "{{NAV}}": nav,
+               "{{LOCAL}}": "".join(item_html(s, today, True) for s in loc) or "<li>現在、受付中の地域限定の補助金は見つかっていません。</li>",
+               "{{NATIONAL}}": "".join(item_html(s, today, False) for s in nat[:NATIONAL_MAX])}
+        out = tpl
+        for k, v in rep.items(): out = out.replace(k, v)
+        d = SITE / slug; d.mkdir(parents=True, exist_ok=True); (d / "index.html").write_text(out, "utf-8")
+        urls.append(f"{SITE_URL}/{slug}/")
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>" for u in urls) + "</urlset>", "utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", "utf-8")
+    links = "".join(f'<a href="{g}/">{stem(q)}<small>{counts[q]}</small></a>' for q, g in zip(PREFS, SLUG))
+    ip = SITE / "index.html"; ip.write_text(ip.read_text("utf-8").replace("<!--PREFLINKS-->", links), "utf-8")
 
 if __name__ == "__main__":
     main()
