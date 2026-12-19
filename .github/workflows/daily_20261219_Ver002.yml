@@ -24,7 +24,7 @@ jobs:
       - name: 補助金を取得してサイト生成
         env:
           SITE_URL: https://zv374499-cloud.github.io/hojokin-alert
-        run: python3 jgrants_alert_20261219_Ver001.py
+        run: python3 jgrants_alert_20261219_Ver002.py
       - name: データを保存（新着判定用）
         run: |
           git config user.name "github-actions[bot]"

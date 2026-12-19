@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""補助金 新着アラート Ver001
+"""補助金 新着アラート Ver002（Ver002: 全国扱いでもタイトルの地名から地域を推定）
 jGrants公開API（デジタル庁）から受付中の補助金を毎日取得し、
  - data/subsidies.json   … 全件（前回との差分で「新着」判定）
  - site/index.html       … 都道府県・業種・キーワードで絞れる一覧ページ（新着・締切順）
  - site/rss/<都道府県>.xml … 都道府県別の新着RSS（無料版のアラート）
 を作る。サーバ不要。GitHub Actions等で毎朝動かせば勝手に更新される。
-使い方:  python3 jgrants_alert_20261219_Ver001.py          # 本番API
-        python3 jgrants_alert_20261219_Ver001.py --mock   # サンプルデータで動作確認
+使い方:  python3 jgrants_alert_20261219_Ver002.py          # 本番API
+        python3 jgrants_alert_20261219_Ver002.py --mock   # サンプルデータで動作確認
 """
 import json, os, sys, time, html, datetime, urllib.request, urllib.parse
 from pathlib import Path
@@ -94,9 +94,22 @@ def main():
     build_rss(active)
     print(f"受付中 {len(active)}件 / 本日の新着 {len(new)}件 → {SITE/'index.html'}")
 
+# 政令市・中核市など → 都道府県（タイトルに県名がない市の案件用）
+CITY = {"札幌":"北海道","旭川":"北海道","函館":"北海道","仙台":"宮城県","いわき":"福島県","郡山":"福島県","宇都宮":"栃木県","前橋":"群馬県","高崎":"群馬県",
+ "さいたま":"埼玉県","川越":"埼玉県","川口":"埼玉県","越谷":"埼玉県","船橋":"千葉県","柏":"千葉県","横浜":"神奈川県","川崎":"神奈川県","相模原":"神奈川県",
+ "横須賀":"神奈川県","八王子":"東京都","金沢":"石川県","豊橋":"愛知県","岡崎":"愛知県","豊田":"愛知県","一宮":"愛知県","名古屋":"愛知県","浜松":"静岡県",
+ "堺":"大阪府","豊中":"大阪府","吹田":"大阪府","高槻":"大阪府","枚方":"大阪府","東大阪":"大阪府","八尾":"大阪府","寝屋川":"大阪府","神戸":"兵庫県","姫路":"兵庫県",
+ "尼崎":"兵庫県","明石":"兵庫県","西宮":"兵庫県","倉敷":"岡山県","福山":"広島県","呉":"広島県","下関":"山口県","松山":"愛媛県","北九州":"福岡県","久留米":"福岡県",
+ "佐世保":"長崎県","那覇":"沖縄県","大津":"滋賀県","四日市":"三重県","松本":"長野県","甲府":"山梨県","上越":"新潟県","八戸":"青森県","盛岡":"岩手県"}
+def stem(p): return p if p == "北海道" else p[:-1]
+
 def areas(s):
     a = s.get("target_area_search") or ""
-    return PREFS if ("全国" in a or not a) else [p for p in PREFS if p in a]
+    if "全国" in a or not a:
+        t = s.get("title", "")
+        hit = [p for p in PREFS if stem(p) in t] or sorted({v for k, v in CITY.items() if k + "市" in t})
+        return hit or PREFS
+    return [p for p in PREFS if p in a]
 
 def build_rss(active):
     for p in PREFS:
@@ -122,7 +135,7 @@ def build_site(active, today):
              "m": s.get("subsidy_max_limit") or 0, "e": jst_date(s.get("acceptance_end_datetime")),
              "n": s["first_seen"] == today, "f": s["first_seen"], "i": s.get("_industry", ""), "p": s.get("_purpose", ""),
              "o": s.get("institution_name", ""), "u": link(s)} for s in active]
-    tpl = (BASE / "template_20261219_Ver001.html").read_text("utf-8")
+    tpl = (BASE / "template_20261219_Ver002.html").read_text("utf-8")
     out = tpl.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)).replace("{{UPDATED}}", today)
     (SITE / "index.html").write_text(out, "utf-8")
 

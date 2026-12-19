@@ -17,7 +17,7 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 .item a{color:var(--tx);text-decoration:none;font-weight:600;font-size:16px}.item a:hover{color:var(--ac);text-decoration:underline}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--tx2);margin-top:6px}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px;vertical-align:2px}
-.b-new{background:var(--new);color:#fff}.b-due{border:1px solid var(--warn);color:var(--warn)}
+.b-new{background:var(--new);color:#fff}.b-loc{background:var(--ac);color:#fff}.b-due{border:1px solid var(--warn);color:var(--warn)}
 .cta{background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:14px;margin:18px 0;font-size:14px}
 .cta b{color:var(--ac)}footer{font-size:12px;color:var(--tx2);margin-top:30px}
 </style></head><body><main>
@@ -28,7 +28,7 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 <label>業種・目的<input type="text" id="ind" placeholder="例：製造、IT、販路"></label>
 <label>キーワード<input type="text" id="kw" placeholder="例：DX、省エネ、創業"></label>
 <label>並び順<select id="sort"><option value="new">新着順</option><option value="due">締切が近い順</option><option value="amt">上限額が大きい順</option></select></label>
-<label class="chk"><input type="checkbox" id="onlynew">新着のみ</label>
+<label class="chk"><input type="checkbox" id="onlynew">新着のみ</label><label class="chk"><input type="checkbox" id="local">この地域限定のみ（全国対象を除く）</label>
 </div>
 <div class="count" id="count"></div>
 <div id="list"></div>
@@ -44,16 +44,16 @@ const q=new URLSearchParams(location.search);if(q.get("pref"))$("#pref").value=q
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const days=e=>e?Math.ceil((new Date(e+"T23:59:59+09:00")-new Date())/864e5):null;
 function render(){
- const pref=$("#pref").value,ind=$("#ind").value.trim(),kw=$("#kw").value.trim(),on=$("#onlynew").checked,so=$("#sort").value;
- let r=DATA.filter(d=>(!pref||d.a.includes("全国")||d.a.includes(pref))&&(!ind||(d.i+d.p+d.t).includes(ind))&&(!kw||(d.t+d.o+d.p).includes(kw))&&(!on||d.n));
- r.sort(so==="due"?(a,b)=>a.e.localeCompare(b.e):so==="amt"?(a,b)=>b.m-a.m:(a,b)=>b.f.localeCompare(a.f)||a.e.localeCompare(b.e));
+ const loc=$("#local").checked,pref=$("#pref").value,ind=$("#ind").value.trim(),kw=$("#kw").value.trim(),on=$("#onlynew").checked,so=$("#sort").value;
+ let r=DATA.filter(d=>(!pref||d.a.includes("全国")||d.a.includes(pref))&&(!ind||(d.i+d.p+d.t).includes(ind))&&(!kw||(d.t+d.o+d.p).includes(kw))&&(!on||d.n)&&(!loc||!d.a.includes("全国")));
+ const lf=(a,b)=>pref?(a.a.includes("全国")-b.a.includes("全国")):0;r.sort((a,b)=>lf(a,b)||(so==="due"?(a,b)=>a.e.localeCompare(b.e):so==="amt"?(a,b)=>b.m-a.m:(a,b)=>b.f.localeCompare(a.f)||a.e.localeCompare(b.e))(a,b));
  $("#count").textContent=`${r.length}件（うち本日の新着 ${r.filter(d=>d.n).length}件）`;
- $("#list").innerHTML=r.map(d=>{const dl=days(d.e);return `<div class="item">${d.n?'<span class="badge b-new">新着</span>':''}${dl!==null&&dl<=14?`<span class="badge b-due">締切まで${dl}日</span>`:''}
+ $("#list").innerHTML=r.map(d=>{const dl=days(d.e);return `<div class="item">${d.n?'<span class="badge b-new">新着</span>':''}${!d.a.includes("全国")?'<span class="badge b-loc">地域限定</span>':''}${dl!==null&&dl<=14?`<span class="badge b-due">締切まで${dl}日</span>`:''}
  <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t)}</a>
  <div class="meta"><span>対象：${esc(d.a.join("・"))}</span>${d.m?`<span>上限 ${Number(d.m).toLocaleString()}円</span>`:''}<span>締切 ${esc(d.e)}</span>${d.i?`<span>業種：${d.i.split('/').length>=15?'全業種':esc(d.i.length>40?d.i.slice(0,40)+'…':d.i)}</span>`:''}${d.o?`<span>${esc(d.o)}</span>`:''}</div></div>`}).join("")||'<p>条件に合う補助金は見つかりませんでした。</p>';
  const p=pref||"お住まいの都道府県";
  $("#cta").innerHTML=`<b>${esc(p)}の新着を毎朝受け取る</b><br>${pref?`無料：<a href="rss/${encodeURIComponent(pref)}.xml">RSSで購読</a>　／　`:''}有料版（準備中）：業種と地域を登録すると、合う補助金だけを毎朝メールでお届けします。`;
  const u=new URL(location);pref?u.searchParams.set("pref",pref):u.searchParams.delete("pref");history.replaceState(null,"",u);
 }
-["#pref","#ind","#kw","#sort","#onlynew"].forEach(s=>$(s).addEventListener("input",render));render();
+["#pref","#ind","#kw","#sort","#onlynew","#local"].forEach(s=>$(s).addEventListener("input",render));render();
 </script></body></html>
