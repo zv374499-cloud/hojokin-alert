@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - name: 補助金を取得してサイト生成
         env:
-          SITE_URL: https://zv374499-cloud.github.io/hojokin-alert
+          SITE_URL: ${{ vars.SITE_URL || 'https://zv374499-cloud.github.io/hojokin-alert' }}
           JNET_MAX_PAGES: ${{ inputs.jnet_pages || '30' }}
         run: python3 jgrants_alert_20261219_Ver004.py
       - name: データを保存（新着判定用）
