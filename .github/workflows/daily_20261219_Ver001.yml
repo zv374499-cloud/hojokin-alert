@@ -1,0 +1,40 @@
+name: daily-update
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎朝 6:00 JST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 補助金を取得してサイト生成
+        env:
+          SITE_URL: https://zv374499-cloud.github.io/hojokin-alert
+        run: python3 jgrants_alert_20261219_Ver001.py
+      - name: データを保存（新着判定用）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/subsidies.json
+          git diff --cached --quiet || git commit -m "data: $(date -u +%F) 更新"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
