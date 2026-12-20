@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """補助金アラート X（旧Twitter）自動投稿 Ver001
 毎朝のサイト更新後に site/status.json を読み、「今日の新着○件」を1件だけ投稿する。標準ライブラリのみ。
- - X APIのキー4つ（環境変数）が無ければ何もしない（＝設定するまでは無効）
+ - 認証は OAuth 2.0（新規アプリは OAuth 1.0a 不可のため）。Secrets の X_CLIENT_ID / X_CLIENT_SECRET / X_REFRESH_TOKEN が
+   無ければ何もしない（＝設定するまでは無効）。X_REFRESH_TOKEN は x_auth_20261220_Ver001.py で一度だけ取得する。
+ - リフレッシュトークンは使うたびに新しくなるので、最新のものを data/x_token.enc に暗号化して保存（鍵＝X_CLIENT_SECRET、
+   openssl AES-256）。ワークフローがコミットする。Secretsの X_REFRESH_TOKEN を入れ直すと、そちらが優先される。
  - 新着0件の日、取得に異常（warnings）がある日は投稿しない（間違った件数を流さないため）
  - 本文にURLを入れると1投稿 $0.20、入れなければ $0.015（2026年の従量課金）。既定はURLなし＝プロフィールのリンクへ誘導。
    リポジトリ変数 X_WITH_URL=1 にするとサイトURLを本文に入れる。
@@ -9,12 +12,12 @@
 使い方:  python3 post_x_20261220_Ver001.py            # 投稿
         python3 post_x_20261220_Ver001.py --dry-run  # 本文を表示するだけ
 """
-import base64, hashlib, hmac, json, os, re, secrets, sys, time, urllib.parse, urllib.request
+import base64, hashlib, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 STATUS = Path(__file__).resolve().parent / "site" / "status.json"
 ENDPOINT = "https://api.x.com/2/tweets"
-KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET")
+KEYS = ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN")
 
 def weight(text):
     """Xの文字数（日本語などは2、半角英数は1、URLは23）。上限280。"""
@@ -34,18 +37,43 @@ def compose(st, with_url, site_url):
         if weight(text) <= 280: return text
     return text
 
-def oauth_header(method, url, keys):
-    ck, cs, tk, ts = keys
-    p = {"oauth_consumer_key": ck, "oauth_nonce": secrets.token_hex(16), "oauth_signature_method": "HMAC-SHA1",
-         "oauth_timestamp": str(int(time.time())), "oauth_token": tk, "oauth_version": "1.0"}
-    q = lambda s: urllib.parse.quote(s, safe="~")
-    base = "&".join([method, q(url), q("&".join(f"{q(k)}={q(v)}" for k, v in sorted(p.items())))])
-    p["oauth_signature"] = base64.b64encode(hmac.new(f"{q(cs)}&{q(ts)}".encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(p.items()))
+TOKEN_FILE = Path(__file__).resolve().parent / "data" / "x_token.enc"
+TOKEN_URL = "https://api.x.com/2/oauth2/token"
 
-def post(text, keys):
+def _openssl(args, data, secret):
+    r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-pass", "env:XTK", *args],
+                       input=data, capture_output=True, env={**os.environ, "XTK": secret})
+    if r.returncode: raise SystemExit("トークン保存ファイルの暗号処理に失敗: " + r.stderr.decode()[:200])
+    return r.stdout
+
+def load_refresh(seed, secret):
+    """Secretsの初期トークン（seed）と、前回保存した最新トークンのどちらを使うか決める。"""
+    h = hashlib.sha256(seed.encode()).hexdigest()
+    if TOKEN_FILE.exists():
+        st = json.loads(_openssl(["-d"], TOKEN_FILE.read_bytes(), secret))
+        if st.get("seed") == h: return st["refresh_token"], h
+    return seed, h  # 初回、または Secrets を入れ直した（再認証した）とき
+
+def save_refresh(token, h, secret):
+    TOKEN_FILE.write_bytes(_openssl([], json.dumps({"refresh_token": token, "seed": h}).encode(), secret))
+
+def access_token(cid, secret, seed):
+    rt, h = load_refresh(seed, secret)
+    basic = base64.b64encode(f"{cid}:{secret}".encode()).decode()
+    req = urllib.request.Request(TOKEN_URL, method="POST",
+        data=urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": rt}).encode(),
+        headers={"Authorization": "Basic " + basic, "Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r: tok = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Xのトークン更新に失敗（再認証が必要かも: x_auth で取り直して X_REFRESH_TOKEN を登録）: "
+                         f"HTTP {e.code} {e.read().decode('utf-8', 'replace')[:300]}")
+    if tok.get("refresh_token"): save_refresh(tok["refresh_token"], h, secret)  # 投稿の成否に関係なく先に保存
+    return tok["access_token"]
+
+def post(text, token):
     req = urllib.request.Request(ENDPOINT, data=json.dumps({"text": text}).encode(), method="POST",
-        headers={"Authorization": oauth_header("POST", ENDPOINT, keys), "Content-Type": "application/json"})
+        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
@@ -65,7 +93,7 @@ def main():
     if dry: return
     if not all(keys):
         print("Xのキーが未設定のため投稿しません（GitHubのSecretsに", ", ".join(KEYS), "を登録すると有効になります）"); return
-    res = post(text, keys)
+    res = post(text, access_token(*keys))
     print("投稿しました:", f"https://x.com/i/web/status/{res.get('data', {}).get('id', '')}")
 
 if __name__ == "__main__":

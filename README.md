@@ -6,7 +6,9 @@
 - `jgrants_alert_20261220_Ver005.py` … 取得・差分判定・サイト生成（標準ライブラリのみ）
 - `template_20261219_Ver004.html` … 一覧ページのひな形
 - `data/subsidies.json` … 取得済みデータ（前日との差分で「新着」を判定）
-- `post_x_20261220_Ver001.py` … 今日の新着件数をXに投稿（Secretsの `X_API_KEY` `X_API_SECRET` `X_ACCESS_TOKEN` `X_ACCESS_TOKEN_SECRET` を登録すると有効。本文にURLを入れるならリポジトリ変数 `X_WITH_URL=1`）
+- `post_x_20261220_Ver001.py` … 今日の新着件数をXに投稿（OAuth 2.0。Secretsの `X_CLIENT_ID` `X_CLIENT_SECRET` `X_REFRESH_TOKEN` を登録すると有効。本文にURLを入れるならリポジトリ変数 `X_WITH_URL=1`）
+- `x_auth_20261220_Ver001.py` … `X_REFRESH_TOKEN` を取るための初回認証（自分のPCで一度だけ実行）
+- `data/x_token.enc` … 使うたびに新しくなるXのリフレッシュトークンの最新版（`X_CLIENT_SECRET` を鍵にAES暗号化）
 - `.github/workflows/daily_20261220_Ver005.yml` … 毎朝6時(JST)に実行し GitHub Pages へ公開
 
 ローカル実行: `python3 jgrants_alert_20261220_Ver005.py`（`--mock` でサンプルデータ）
