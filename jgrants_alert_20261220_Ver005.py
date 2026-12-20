@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""補助金 新着アラート Ver004（Ver004: 都道府県別の静的ページ・sitemap.xml・robots.txt を生成して検索に載せる / Ver002: タイトルの地名から地域を推定 / Ver003: 中小機構J-Net21から県・市町村の補助金も収集）
+"""補助金 新着アラート Ver005（Ver005: 実行結果を site/status.json に出力し、取得の異常を警告として記録（失敗通知・X投稿用） / Ver004: 都道府県別の静的ページ・sitemap.xml・robots.txt を生成して検索に載せる / Ver002: タイトルの地名から地域を推定 / Ver003: 中小機構J-Net21から県・市町村の補助金も収集）
 jGrants公開API（デジタル庁）から受付中の補助金を毎日取得し、
  - data/subsidies.json   … 全件（前回との差分で「新着」判定）
  - site/index.html       … 都道府県・業種・キーワードで絞れる一覧ページ（新着・締切順）
  - site/rss/<都道府県>.xml … 都道府県別の新着RSS（無料版のアラート）
 を作る。サーバ不要。GitHub Actions等で毎朝動かせば勝手に更新される。
-使い方:  python3 jgrants_alert_20261219_Ver003.py          # 本番API
-        python3 jgrants_alert_20261219_Ver003.py --mock   # サンプルデータで動作確認
+使い方:  python3 jgrants_alert_20261220_Ver005.py          # 本番API
+        python3 jgrants_alert_20261220_Ver005.py --mock   # サンプルデータで動作確認
 """
 import json, os, re, sys, time, html, datetime, urllib.request, urllib.parse
 from pathlib import Path
@@ -21,6 +21,7 @@ PREFS = ["北海道","青森県","岩手県","宮城県","秋田県","山形県"
  "和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県",
  "大分県","宮崎県","鹿児島県","沖縄県"]
 JST = datetime.timezone(datetime.timedelta(hours=9))
+WARN = []  # 取得の異常（毎朝のチェックで通知する）
 
 def get(path, params=None):
     url = f"{API}{path}" + ("?" + urllib.parse.urlencode(params) if params else "")
@@ -80,15 +81,19 @@ def fetch_jnet(known, max_pages):
                 g("dc:date")[:10], jdate((re.search(r"(申請期限|募集期間|受付期間)[：:]([^\n]*)", d) or [None, "", ""])[2].split("～")[-1]),
                 org[1] if org else "", "")
     except Exception as e:
-        print("J-Net21 RSS失敗", e)
+        print("J-Net21 RSS失敗", e); WARN.append(f"J-Net21のRSS取得に失敗: {e}")
     stale = 0
     for page in range(1, max_pages + 1):
         try:
             s = get_text(f"{JN}/snavi2/results.php?search_exec=1&category=2&page={page}&sort=publish_date_default&period=1&displaysort=DESC&displaycount=10")
         except Exception as e:
-            print("J-Net21 一覧失敗", page, e); break
+            print("J-Net21 一覧失敗", page, e)
+            if page == 1: WARN.append(f"J-Net21の一覧ページ取得に失敗: {e}")
+            break
         arts = re.findall(r'<article class="pickup-item">(.*?)</article>', s, re.S)
-        if not arts: break
+        if not arts:
+            if page == 1: WARN.append("J-Net21の一覧ページから記事を読み取れません（ページの形式が変わった可能性）")
+            break
         fresh = 0
         for a in arts:
             g = lambda k: html.unescape((re.search(k + r'="([^"]*)"', a) or [None, ""])[1])
@@ -172,7 +177,27 @@ def main():
     build_site(active, today)
     build_rss(active)
     build_pref_pages(active, today)
+    if not use_mock:
+        if not current: WARN.append("jGrantsから1件も取得できません")
+        if not jn: WARN.append("J-Net21から1件も取得できません")
+    write_status(active, new, today, len(current), len(jn))
     print(f"受付中 {len(active)}件 / 本日の新着 {len(new)}件 → {SITE/'index.html'}")
+    for w in WARN: print("警告:", w)
+
+def write_status(active, new, today, n_jg, n_jn):
+    """毎朝の実行結果。失敗通知とX投稿がこれを読む（公開しても困らない集計値だけ）。"""
+    local = {}
+    for s in new:
+        a = areas(s)
+        if len(a) < len(PREFS):
+            for p in a: local[p] = local.get(p, 0) + 1
+    st = {"date": today, "updated_at": datetime.datetime.now(JST).isoformat(timespec="seconds"),
+          "active": len(active), "new": len(new),
+          "new_jgrants": sum(1 for s in new if not s["id"].startswith("jn-")),
+          "new_jnet21": sum(1 for s in new if s["id"].startswith("jn-")),
+          "new_by_pref": dict(sorted(local.items(), key=lambda kv: (-kv[1], PREFS.index(kv[0])))),
+          "fetched": {"jgrants": n_jg, "jnet21": n_jn}, "warnings": WARN}
+    (SITE / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), "utf-8")
 
 # 政令市・中核市など → 都道府県（タイトルに県名がない市の案件用）
 CITY = {"札幌":"北海道","旭川":"北海道","函館":"北海道","仙台":"宮城県","いわき":"福島県","郡山":"福島県","宇都宮":"栃木県","前橋":"群馬県","高崎":"群馬県",

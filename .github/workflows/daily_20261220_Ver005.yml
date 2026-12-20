@@ -1,0 +1,95 @@
+name: daily-update
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎朝 6:00 JST
+  workflow_dispatch:
+    inputs:
+      jnet_pages:
+        description: J-Net21の一覧を最大何ページ読むか（初回の取り込みは多めに）
+        default: "30"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write   # 失敗時の通知（Issue）用
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 補助金を取得してサイト生成
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://zv374499-cloud.github.io/hojokin-alert' }}
+          JNET_MAX_PAGES: ${{ inputs.jnet_pages || '30' }}
+        run: python3 jgrants_alert_20261220_Ver005.py
+      - name: データを保存（新着判定用）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/subsidies.json
+          git diff --cached --quiet || git commit -m "data: $(date -u +%F) 更新"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Xに今日の新着を投稿（キー未設定なら何もしない）
+        id: x
+        continue-on-error: true
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_WITH_URL: ${{ vars.X_WITH_URL }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://zv374499-cloud.github.io/hojokin-alert' }}
+        run: python3 post_x_20261220_Ver001.py
+      - name: 取得の健全性チェック
+        env:
+          X_OUTCOME: ${{ steps.x.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          w = json.load(open("site/status.json", encoding="utf-8"))["warnings"]
+          if os.environ["X_OUTCOME"] == "failure": w.append("Xへの投稿に失敗しました（ログを確認）")
+          for x in w: print("::error::" + x)
+          open(os.environ["RUNNER_TEMP"] + "/warnings.txt", "w", encoding="utf-8").write("".join(f"- {x}\n" for x in w))
+          sys.exit(1 if w else 0)
+          PY
+
+      # ---- 失敗通知：何かがおかしい日は Issue を立てて持ち主にメンションする（GitHubからメールとアプリ通知が届く） ----
+      - name: 失敗を通知（Issue）
+        if: failure() || cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create update-failure --color d73a4a --description "毎朝の自動更新の失敗" 2>/dev/null || true
+          detail=$(cat "$RUNNER_TEMP/warnings.txt" 2>/dev/null || true)
+          body=$(printf '%s\n\n%s\n\n実行ログ: %s\n\n@%s 次の正常な実行で自動的にクローズされます。' \
+            "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') の毎朝の更新で問題が発生しました。" \
+            "${detail:-- 処理が途中で止まりました（取得エラー・タイムアウト等）。ログを確認してください。}" \
+            "$RUN_URL" "${{ github.repository_owner }}")
+          num=$(gh issue list --label update-failure --state open --json number --jq '.[].number' | head -1)
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"
+          else gh issue create --title "毎朝の自動更新で問題が発生しました" --label update-failure --body "$body"; fi
+      - name: 復旧したら通知Issueを閉じる
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label update-failure --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') の実行は正常に完了しました。"
+          done
