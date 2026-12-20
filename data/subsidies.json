@@ -42208,5 +42208,22 @@
   "_published": "2021-08-06",
   "_src": "jnet21",
   "active": false
+ },
+ "a0WfQ000004BTqnUAG": {
+  "first_seen": "2026-12-21",
+  "acceptance_end_datetime": "2026-12-26T00:00:00.000Z",
+  "acceptance_start_datetime": "2026-11-23T15:00:00.000Z",
+  "id": "a0WfQ000004BTqnUAG",
+  "institution_name": null,
+  "name": "S-00010052",
+  "subsidy_max_limit": 50000,
+  "target_area_search": "東京都",
+  "target_number_of_employees": "従業員数の制約なし",
+  "title": "令和８年度在宅医療現場における防犯機器等導入支援事業",
+  "_industry": "医療、福祉",
+  "_purpose": "雇用・職場環境を改善したい / 設備整備・IT導入をしたい",
+  "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004BTqnUAG",
+  "_catch": "【東京都令和８年度事業】東京都では、在宅医療の現場で医療従事者が患者やその家族から受けるハラスメントの対策として、防犯機器等の導入を支援",
+  "active": true
  }
 }
