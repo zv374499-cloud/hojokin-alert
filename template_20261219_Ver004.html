@@ -4,6 +4,7 @@
 <meta name="google-site-verification" content="JIFqlxXgnKtgX52-cnwCcy4p4xUMFIVLGgcNpD72ufw">
 <link rel="canonical" href="{{SITE}}/">
 <meta name="description" content="国・都道府県・市町村の受付中の補助金・助成金を、都道府県・業種で絞り込み。新着と締切間近がすぐ分かります。毎朝自動更新。">
+<meta property="og:title" content="あなたの地域で今使える補助金・助成金 | 毎朝自動更新"><meta property="og:type" content="website"><meta property="og:url" content="{{SITE}}/">
 <style>
 :root{--bg:#fcfcfc;--card:#fff;--tx:#1f1f1f;--tx2:#6b6b6b;--ln:#e3e3e3;--ac:#257de0;--new:#00b894;--warn:#b45309}
 @media (prefers-color-scheme:dark){:root{--bg:#191919;--card:#222;--tx:#efefef;--tx2:#9c9c9c;--ln:#3a3a3a;--ac:#338ced;--new:#00a888;--warn:#f2a600}}
@@ -23,6 +24,7 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 .cta{background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:14px;margin:18px 0;font-size:14px}
 .prefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:10px 0 18px}.prefs a{display:flex;justify-content:space-between;gap:4px;padding:6px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);text-decoration:none;font-size:14px}.prefs a:hover{border-color:var(--ac)}.prefs small{color:var(--tx2)}
 .cta b{color:var(--ac)}footer{font-size:12px;color:var(--tx2);margin-top:30px}
+.sister{font-size:14px;margin:22px 0 0}.sister a{color:var(--ac)}
 </style></head><body><main>
 <h1>あなたの地域で今使える補助金</h1>
 <p class="sub">国の補助金ポータル（jGrants）と中小機構J-Net21から、国・県・市町村の補助金を毎朝自動で集めています。最終更新：{{UPDATED}}</p>
@@ -38,6 +40,7 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 <div class="count" id="count"></div>
 <div id="list"></div>
 <div class="cta" id="cta"></div>
+<p class="sister">あわせて使える：<a href="https://nyusatsu.sirabe.jp/">入札情報 新着アラート</a>（国・自治体の入札公告を毎朝更新）</p>
 <footer>出典：デジタル庁「jGrants」公開API、中小機構「J-Net21 支援情報ヘッドライン」。内容・最新の公募要領は必ず各リンク先で確認してください。本サイトは非公式です。</footer>
 </main>
 <script>

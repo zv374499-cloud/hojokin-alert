@@ -26,6 +26,7 @@ ul{list-style:none;padding:0;margin:0}
 .more{font-size:14px}.more a,.cta a{color:var(--ac)}
 .nav{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.nav a{color:var(--tx2)}
 footer{font-size:12px;color:var(--tx2);margin-top:30px}
+.sister{font-size:14px;margin:22px 0 0}.sister a{color:var(--ac)}
 </style></head><body><main>
 <div class="crumb"><a href="../">補助金 新着アラート</a> ＞ {{PREF}}</div>
 <h1>{{PREF}}の補助金・助成金一覧（{{YM}}）</h1>
@@ -40,5 +41,6 @@ footer{font-size:12px;color:var(--tx2);margin-top:30px}
 <p class="more">全国対象の{{NNAT}}件すべてと、業種・キーワードでの絞り込みは <a href="../?pref={{PREF_Q}}">一覧ページ</a> で。</p>
 <h2>ほかの都道府県</h2>
 <nav class="nav">{{NAV}}</nav>
+<p class="sister">{{PREF}}の官公庁・自治体の入札公告は <a href="https://nyusatsu.sirabe.jp/{{SLUG}}/">{{PREF}}の入札情報（入札情報 新着アラート）</a> で毎朝更新しています。</p>
 <footer>出典：デジタル庁「jGrants」公開API、中小機構「J-Net21 支援情報ヘッドライン」。内容・最新の公募要領は必ず各リンク先で確認してください。本サイトは非公式です。</footer>
 </main></body></html>
