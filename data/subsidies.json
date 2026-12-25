@@ -575,7 +575,7 @@
   "_purpose": "人材育成を行いたい / 設備整備・IT導入をしたい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDdfpMAD",
   "_catch": "観光産業の活性化を促進するため、観光関連業界団体等が行う生産性向上・新サービス開発、情報発信等の取組を支援します。",
-  "active": true
+  "active": false
  },
  "a0WJ200000CDderMAD": {
   "first_seen": "2026-12-19",
@@ -592,7 +592,7 @@
   "_purpose": "販路拡大・海外展開をしたい / 雇用・職場環境を改善したい / 設備整備・IT導入をしたい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDderMAD",
   "_catch": null,
-  "active": true
+  "active": false
  },
  "a0WJ200000CDdemMAD": {
   "first_seen": "2026-12-19",
@@ -626,7 +626,7 @@
   "_purpose": "新たな事業を行いたい / 販路拡大・海外展開をしたい / 人材育成を行いたい / 雇用・職場環境を改善したい / 設備整備・IT導入をしたい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddbMAD",
   "_catch": null,
-  "active": true
+  "active": false
  },
  "a0WJ200000CDddaMAD": {
   "first_seen": "2026-12-19",
@@ -643,7 +643,7 @@
   "_purpose": "新たな事業を行いたい / 設備整備・IT導入をしたい / エコ・SDGs活動支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddaMAD",
   "_catch": null,
-  "active": true
+  "active": false
  },
  "a0WJ200000CDddZMAT": {
   "first_seen": "2026-12-19",
@@ -660,7 +660,7 @@
   "_purpose": "新たな事業を行いたい / 販路拡大・海外展開をしたい / イベント・事業運営支援がほしい / まちづくり・地域振興支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddZMAT",
   "_catch": null,
-  "active": true
+  "active": false
  },
  "a0WJ200000CDddXMAT": {
   "first_seen": "2026-12-19",
@@ -677,7 +677,7 @@
   "_purpose": "まちづくり・地域振興支援がほしい / エコ・SDGs活動支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddXMAT",
   "_catch": null,
-  "active": true
+  "active": false
  },
  "a0WJ200000CDddWMAT": {
   "first_seen": "2026-12-19",
@@ -694,7 +694,7 @@
   "_purpose": "研究開発・実証事業を行いたい / エコ・SDGs活動支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDddWMAT",
   "_catch": null,
-  "active": true
+  "active": false
  },
  "a0WJ200000CDddUMAT": {
   "first_seen": "2026-12-19",
@@ -1646,7 +1646,7 @@
   "_purpose": "イベント・事業運営支援がほしい / 設備整備・IT導入をしたい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYUlMAP",
   "_catch": "障害者等が東京の豊かな自然を楽しめる体験型観光を推進するため、都内自然体験型観光提供事業者に対して、障害者向け備品等の購入経費の一部を補助します。",
-  "active": true
+  "active": false
  },
  "a0WJ200000CDYUkMAP": {
   "first_seen": "2026-12-19",
@@ -1680,7 +1680,7 @@
   "_purpose": "設備整備・IT導入をしたい / エコ・SDGs活動支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDYUXMA5",
   "_catch": "空調設備やボイラー等の高効率化、太陽光発電の導入など、中小企業等のCO₂排出削減の取組を支援します。",
-  "active": true
+  "active": false
  },
  "a0WJ200000CDYUWMA5": {
   "first_seen": "2026-12-19",
@@ -2326,7 +2326,7 @@
   "_purpose": "設備整備・IT導入をしたい / エコ・SDGs活動支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXjyMAH",
   "_catch": "福井県内の商業・宿泊施設等へのEV充電器導入を支援！最大150万円の補助金",
-  "active": true
+  "active": false
  },
  "a0WJ200000CDXjxMAH": {
   "first_seen": "2026-12-19",
@@ -2343,7 +2343,7 @@
   "_purpose": "設備整備・IT導入をしたい / エコ・SDGs活動支援がほしい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDXjxMAH",
   "_catch": "国の補助金と併用OK！EVの電力活用で「光熱費削減」と「もしもの備え」を支援（一律10万円）",
-  "active": true
+  "active": false
  },
  "a0WJ200000CDXk9MAH": {
   "first_seen": "2026-12-19",
@@ -2938,7 +2938,7 @@
   "_purpose": "新たな事業を行いたい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ0000041oIDUAY",
   "_catch": "更なる企業の成長を目指す後継者が取り組む新規事業展開を支援します！！",
-  "active": true
+  "active": false
  },
  "a0WfQ0000041nyrUAA": {
   "first_seen": "2026-12-19",
@@ -2955,7 +2955,7 @@
   "_purpose": "新たな事業を行いたい",
   "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ0000041nyrUAA",
   "_catch": "更なる企業の成長を目指す後継者が取り組む新規事業展開を支援します！！",
-  "active": true
+  "active": false
  },
  "a0WfQ000003ps4fUAA": {
   "first_seen": "2026-12-19",
@@ -4512,7 +4512,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198646",
   "_published": "2026-12-18",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198647": {
   "first_seen": "2026-12-20",
@@ -4752,7 +4752,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198706",
   "_published": "2026-12-18",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198663": {
   "first_seen": "2026-12-20",
@@ -4842,7 +4842,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198689",
   "_published": "2026-12-18",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198667": {
   "first_seen": "2026-12-20",
@@ -5667,7 +5667,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198484",
   "_published": "2026-12-16",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198486": {
   "first_seen": "2026-12-20",
@@ -5802,7 +5802,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198504",
   "_published": "2026-12-16",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198506": {
   "first_seen": "2026-12-20",
@@ -6147,7 +6147,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198215",
   "_published": "2026-12-14",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198216": {
   "first_seen": "2026-12-20",
@@ -6357,7 +6357,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198260",
   "_published": "2026-12-14",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198261": {
   "first_seen": "2026-12-20",
@@ -6582,7 +6582,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198169",
   "_published": "2026-12-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198170": {
   "first_seen": "2026-12-20",
@@ -6792,7 +6792,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198103",
   "_published": "2026-12-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198115": {
   "first_seen": "2026-12-20",
@@ -6807,7 +6807,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198115",
   "_published": "2026-12-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198118": {
   "first_seen": "2026-12-20",
@@ -6957,7 +6957,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198144",
   "_published": "2026-12-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198145": {
   "first_seen": "2026-12-20",
@@ -7077,7 +7077,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198154",
   "_published": "2026-12-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198155": {
   "first_seen": "2026-12-20",
@@ -7272,7 +7272,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198030",
   "_published": "2026-12-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198031": {
   "first_seen": "2026-12-20",
@@ -7377,7 +7377,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198043",
   "_published": "2026-12-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198047": {
   "first_seen": "2026-12-20",
@@ -7452,7 +7452,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198061",
   "_published": "2026-12-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198064": {
   "first_seen": "2026-12-20",
@@ -7632,7 +7632,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198086",
   "_published": "2026-12-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198087": {
   "first_seen": "2026-12-20",
@@ -7707,7 +7707,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197908",
   "_published": "2026-12-09",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197910": {
   "first_seen": "2026-12-20",
@@ -8067,7 +8067,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197964",
   "_published": "2026-12-09",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197966": {
   "first_seen": "2026-12-20",
@@ -8472,7 +8472,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197747",
   "_published": "2026-12-07",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197756": {
   "first_seen": "2026-12-20",
@@ -8622,7 +8622,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197609",
   "_published": "2026-12-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197610": {
   "first_seen": "2026-12-20",
@@ -8652,7 +8652,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197611",
   "_published": "2026-12-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197612": {
   "first_seen": "2026-12-20",
@@ -8757,7 +8757,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197627",
   "_published": "2026-12-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197628": {
   "first_seen": "2026-12-20",
@@ -8892,7 +8892,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197643",
   "_published": "2026-12-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197645": {
   "first_seen": "2026-12-20",
@@ -9147,7 +9147,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197407",
   "_published": "2026-12-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197408": {
   "first_seen": "2026-12-20",
@@ -9342,7 +9342,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197364",
   "_published": "2026-12-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197366": {
   "first_seen": "2026-12-20",
@@ -9357,7 +9357,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197366",
   "_published": "2026-12-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197367": {
   "first_seen": "2026-12-20",
@@ -9522,7 +9522,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/197234",
   "_published": "2026-11-30",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-197240": {
   "first_seen": "2026-12-20",
@@ -9747,7 +9747,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196868",
   "_published": "2026-11-25",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196931": {
   "first_seen": "2026-12-20",
@@ -9867,7 +9867,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196771",
   "_published": "2026-11-24",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196777": {
   "first_seen": "2026-12-20",
@@ -10272,7 +10272,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196496",
   "_published": "2026-11-18",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196499": {
   "first_seen": "2026-12-20",
@@ -10392,7 +10392,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196523",
   "_published": "2026-11-18",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196276": {
   "first_seen": "2026-12-20",
@@ -10677,7 +10677,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196180",
   "_published": "2026-11-13",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196186": {
   "first_seen": "2026-12-20",
@@ -10692,7 +10692,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196186",
   "_published": "2026-11-13",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196011": {
   "first_seen": "2026-12-20",
@@ -10707,7 +10707,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/196011",
   "_published": "2026-11-12",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-196013": {
   "first_seen": "2026-12-20",
@@ -11022,7 +11022,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195867",
   "_published": "2026-11-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195693": {
   "first_seen": "2026-12-20",
@@ -11202,7 +11202,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195560",
   "_published": "2026-11-06",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195568": {
   "first_seen": "2026-12-20",
@@ -11217,7 +11217,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195568",
   "_published": "2026-11-06",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195570": {
   "first_seen": "2026-12-20",
@@ -11472,7 +11472,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195381",
   "_published": "2026-11-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195382": {
   "first_seen": "2026-12-20",
@@ -11487,7 +11487,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195382",
   "_published": "2026-11-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195401": {
   "first_seen": "2026-12-20",
@@ -11532,7 +11532,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195460",
   "_published": "2026-11-04",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195261": {
   "first_seen": "2026-12-20",
@@ -11622,7 +11622,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195268",
   "_published": "2026-11-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195269": {
   "first_seen": "2026-12-20",
@@ -11742,7 +11742,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/195351",
   "_published": "2026-11-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-195356": {
   "first_seen": "2026-12-20",
@@ -12357,7 +12357,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194796",
   "_published": "2026-10-27",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194801": {
   "first_seen": "2026-12-20",
@@ -12372,7 +12372,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194801",
   "_published": "2026-10-27",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194805": {
   "first_seen": "2026-12-20",
@@ -12492,7 +12492,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194743",
   "_published": "2026-10-26",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194582": {
   "first_seen": "2026-12-20",
@@ -12687,7 +12687,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194420",
   "_published": "2026-10-21",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194434": {
   "first_seen": "2026-12-20",
@@ -12732,7 +12732,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194325",
   "_published": "2026-10-20",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194328": {
   "first_seen": "2026-12-20",
@@ -12747,7 +12747,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194328",
   "_published": "2026-10-20",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194351": {
   "first_seen": "2026-12-20",
@@ -12807,7 +12807,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194361",
   "_published": "2026-10-20",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194363": {
   "first_seen": "2026-12-20",
@@ -12852,7 +12852,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194188",
   "_published": "2026-10-19",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194190": {
   "first_seen": "2026-12-20",
@@ -12867,7 +12867,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194190",
   "_published": "2026-10-19",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194193": {
   "first_seen": "2026-12-20",
@@ -13002,7 +13002,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/194290",
   "_published": "2026-10-19",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-194120": {
   "first_seen": "2026-12-20",
@@ -13692,7 +13692,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/193434",
   "_published": "2026-10-06",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-193437": {
   "first_seen": "2026-12-20",
@@ -14382,7 +14382,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/193179",
   "_published": "2026-10-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-193191": {
   "first_seen": "2026-12-20",
@@ -14802,7 +14802,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/193024",
   "_published": "2026-10-01",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-193025": {
   "first_seen": "2026-12-20",
@@ -14892,7 +14892,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/193107",
   "_published": "2026-10-01",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-193109": {
   "first_seen": "2026-12-20",
@@ -14922,7 +14922,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/192578",
   "_published": "2026-09-30",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-192773": {
   "first_seen": "2026-12-20",
@@ -15042,7 +15042,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/192944",
   "_published": "2026-09-30",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-192961": {
   "first_seen": "2026-12-20",
@@ -15507,7 +15507,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/192146",
   "_published": "2026-09-16",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-192220": {
   "first_seen": "2026-12-20",
@@ -16197,7 +16197,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/191177",
   "_published": "2026-09-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-191184": {
   "first_seen": "2026-12-20",
@@ -16302,7 +16302,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/191217",
   "_published": "2026-09-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-191218": {
   "first_seen": "2026-12-20",
@@ -16407,7 +16407,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/191101",
   "_published": "2026-09-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-191000": {
   "first_seen": "2026-12-20",
@@ -17097,7 +17097,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/190182",
   "_published": "2026-08-21",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-190183": {
   "first_seen": "2026-12-20",
@@ -17172,7 +17172,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/190060",
   "_published": "2026-08-20",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-190062": {
   "first_seen": "2026-12-20",
@@ -17292,7 +17292,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/189857",
   "_published": "2026-08-18",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-189858": {
   "first_seen": "2026-12-20",
@@ -17772,7 +17772,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/189263",
   "_published": "2026-08-07",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-189266": {
   "first_seen": "2026-12-20",
@@ -17787,7 +17787,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/189266",
   "_published": "2026-08-07",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-189274": {
   "first_seen": "2026-12-20",
@@ -18327,7 +18327,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/188534",
   "_published": "2026-07-31",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-188609": {
   "first_seen": "2026-12-20",
@@ -19767,7 +19767,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/187884",
   "_published": "2026-07-22",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-187886": {
   "first_seen": "2026-12-20",
@@ -20847,7 +20847,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/186914",
   "_published": "2026-07-08",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-186916": {
   "first_seen": "2026-12-20",
@@ -21372,7 +21372,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/186451",
   "_published": "2026-07-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-186452": {
   "first_seen": "2026-12-20",
@@ -21672,7 +21672,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/186354",
   "_published": "2026-07-01",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-186373": {
   "first_seen": "2026-12-20",
@@ -21717,7 +21717,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/186427",
   "_published": "2026-07-01",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-186430": {
   "first_seen": "2026-12-20",
@@ -22422,7 +22422,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/185982",
   "_published": "2026-06-25",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-186000": {
   "first_seen": "2026-12-20",
@@ -22842,7 +22842,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/185762",
   "_published": "2026-06-23",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-185764": {
   "first_seen": "2026-12-20",
@@ -25317,7 +25317,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184590",
   "_published": "2026-06-09",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184595": {
   "first_seen": "2026-12-20",
@@ -25392,7 +25392,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184643",
   "_published": "2026-06-09",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184662": {
   "first_seen": "2026-12-20",
@@ -26352,7 +26352,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184075",
   "_published": "2026-06-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184076": {
   "first_seen": "2026-12-20",
@@ -26577,7 +26577,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184184",
   "_published": "2026-06-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184186": {
   "first_seen": "2026-12-20",
@@ -26712,7 +26712,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184016",
   "_published": "2026-06-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184031": {
   "first_seen": "2026-12-20",
@@ -26757,7 +26757,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184060",
   "_published": "2026-06-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184103": {
   "first_seen": "2026-12-20",
@@ -26817,7 +26817,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184126",
   "_published": "2026-06-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184127": {
   "first_seen": "2026-12-20",
@@ -26862,7 +26862,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184130",
   "_published": "2026-06-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184131": {
   "first_seen": "2026-12-20",
@@ -26892,7 +26892,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/184133",
   "_published": "2026-06-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-184134": {
   "first_seen": "2026-12-20",
@@ -27822,7 +27822,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/183370",
   "_published": "2026-05-25",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-183375": {
   "first_seen": "2026-12-20",
@@ -28227,7 +28227,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182984",
   "_published": "2026-05-20",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182987": {
   "first_seen": "2026-12-20",
@@ -28392,7 +28392,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182858",
   "_published": "2026-05-19",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182871": {
   "first_seen": "2026-12-20",
@@ -28677,7 +28677,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182948",
   "_published": "2026-05-19",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182953": {
   "first_seen": "2026-12-20",
@@ -28707,7 +28707,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182955",
   "_published": "2026-05-19",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182959": {
   "first_seen": "2026-12-20",
@@ -29307,7 +29307,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182492",
   "_published": "2026-05-14",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182495": {
   "first_seen": "2026-12-20",
@@ -29322,7 +29322,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182495",
   "_published": "2026-05-14",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182497": {
   "first_seen": "2026-12-20",
@@ -30147,7 +30147,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182186",
   "_published": "2026-05-12",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182222": {
   "first_seen": "2026-12-20",
@@ -30507,7 +30507,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182101",
   "_published": "2026-05-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182103": {
   "first_seen": "2026-12-20",
@@ -30792,7 +30792,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182155",
   "_published": "2026-05-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182161": {
   "first_seen": "2026-12-20",
@@ -30837,7 +30837,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182172",
   "_published": "2026-05-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182174": {
   "first_seen": "2026-12-20",
@@ -30867,7 +30867,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182175",
   "_published": "2026-05-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182177": {
   "first_seen": "2026-12-20",
@@ -30882,7 +30882,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182177",
   "_published": "2026-05-11",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182187": {
   "first_seen": "2026-12-20",
@@ -31197,7 +31197,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/182073",
   "_published": "2026-05-08",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-182075": {
   "first_seen": "2026-12-20",
@@ -31512,7 +31512,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181942",
   "_published": "2026-05-07",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181721": {
   "first_seen": "2026-12-20",
@@ -32457,7 +32457,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181379",
   "_published": "2026-04-28",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181445": {
   "first_seen": "2026-12-20",
@@ -32802,7 +32802,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181583",
   "_published": "2026-04-28",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181592": {
   "first_seen": "2026-12-20",
@@ -32817,7 +32817,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181592",
   "_published": "2026-04-28",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181593": {
   "first_seen": "2026-12-20",
@@ -33222,7 +33222,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181466",
   "_published": "2026-04-27",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181227": {
   "first_seen": "2026-12-20",
@@ -33612,7 +33612,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181303",
   "_published": "2026-04-24",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181309": {
   "first_seen": "2026-12-20",
@@ -33627,7 +33627,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181309",
   "_published": "2026-04-24",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181316": {
   "first_seen": "2026-12-20",
@@ -33807,7 +33807,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181113",
   "_published": "2026-04-23",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181114": {
   "first_seen": "2026-12-20",
@@ -34062,7 +34062,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181006",
   "_published": "2026-04-22",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181013": {
   "first_seen": "2026-12-20",
@@ -34107,7 +34107,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/181041",
   "_published": "2026-04-22",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-181060": {
   "first_seen": "2026-12-20",
@@ -34287,7 +34287,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180899",
   "_published": "2026-04-21",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180903": {
   "first_seen": "2026-12-20",
@@ -34452,7 +34452,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180973",
   "_published": "2026-04-21",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180974": {
   "first_seen": "2026-12-20",
@@ -35967,7 +35967,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180474",
   "_published": "2026-04-15",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180478": {
   "first_seen": "2026-12-20",
@@ -36987,7 +36987,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180238",
   "_published": "2026-04-13",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180239": {
   "first_seen": "2026-12-20",
@@ -37107,7 +37107,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180043",
   "_published": "2026-04-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180044": {
   "first_seen": "2026-12-20",
@@ -37647,7 +37647,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180152",
   "_published": "2026-04-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180155": {
   "first_seen": "2026-12-20",
@@ -37662,7 +37662,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180155",
   "_published": "2026-04-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180156": {
   "first_seen": "2026-12-20",
@@ -37677,7 +37677,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/180156",
   "_published": "2026-04-10",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-180160": {
   "first_seen": "2026-12-20",
@@ -38817,7 +38817,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/179796",
   "_published": "2026-04-07",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-179798": {
   "first_seen": "2026-12-20",
@@ -39852,7 +39852,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/179578",
   "_published": "2026-04-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-179580": {
   "first_seen": "2026-12-20",
@@ -40167,7 +40167,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/179370",
   "_published": "2026-04-02",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-179371": {
   "first_seen": "2026-12-20",
@@ -40662,7 +40662,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/178907",
   "_published": "2026-03-26",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-178916": {
   "first_seen": "2026-12-20",
@@ -41172,7 +41172,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/177136",
   "_published": "2026-03-03",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-177138": {
   "first_seen": "2026-12-20",
@@ -41262,7 +41262,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/175607",
   "_published": "2026-02-09",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-175663": {
   "first_seen": "2026-12-20",
@@ -41562,7 +41562,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/170483",
   "_published": "2025-11-28",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-170192": {
   "first_seen": "2026-12-20",
@@ -41577,7 +41577,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/170192",
   "_published": "2025-11-25",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-169544": {
   "first_seen": "2026-12-20",
@@ -42453,7 +42453,7 @@
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198753",
   "_published": "2026-12-21",
   "_src": "jnet21",
-  "active": true
+  "active": false
  },
  "jn-198755": {
   "first_seen": "2026-12-22",
@@ -43034,8 +43034,8 @@
   "target_area_search": "長崎県",
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-03-19",
-  "institution_name": "",
-  "_purpose": "",
+  "institution_name": "公益財団法人長崎県産業振興財団",
+  "_purpose": "国際規格・認証,研究・商品開発,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199084",
   "_published": "2026-12-24",
@@ -43048,9 +43048,9 @@
   "title": "令和8年度 にいがたagribase事業費補助金",
   "target_area_search": "新潟県",
   "subsidy_max_limit": 0,
-  "acceptance_end_datetime": "2027-01-04",
+  "acceptance_end_datetime": "2027-01-22",
   "institution_name": "新潟市",
-  "_purpose": "",
+  "_purpose": "人材育成・雇用,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199087",
   "_published": "2026-12-24",
@@ -43065,7 +43065,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "",
   "institution_name": "奈良県",
-  "_purpose": "",
+  "_purpose": "販路開拓,海外展開,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199106",
   "_published": "2026-12-24",
@@ -43095,7 +43095,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-02-26",
   "institution_name": "旭川市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化,設備投資",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199103",
   "_published": "2026-12-24",
@@ -43110,7 +43110,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2026-12-31",
   "institution_name": "旭川市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199112",
   "_published": "2026-12-24",
@@ -43169,8 +43169,8 @@
   "target_area_search": "全国",
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-03-31",
-  "institution_name": "",
-  "_purpose": "",
+  "institution_name": "独立行政法人中小企業基盤整備機構",
+  "_purpose": "生産性向上・IT化,経営改善・経営強化,設備投資",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199101",
   "_published": "2026-12-24",
@@ -43273,9 +43273,9 @@
   "title": "令和8年度下関市中小企業大学校研修生派遣事業補助金について",
   "target_area_search": "山口県",
   "subsidy_max_limit": 0,
-  "acceptance_end_datetime": "",
+  "acceptance_end_datetime": "2027-03-05",
   "institution_name": "下関市",
-  "_purpose": "",
+  "_purpose": "人材育成・雇用,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198988",
   "_published": "2026-12-24",
@@ -43305,7 +43305,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-01-22",
   "institution_name": "芦北町",
-  "_purpose": "",
+  "_purpose": "被災事業者支援",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/198989",
   "_published": "2026-12-24",
@@ -43333,9 +43333,9 @@
   "title": "令和8年度うるま市畜産業経営安定支援事業について",
   "target_area_search": "沖縄県",
   "subsidy_max_limit": 0,
-  "acceptance_end_datetime": "",
+  "acceptance_end_datetime": "2027-01-29",
   "institution_name": "うるま市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199079",
   "_published": "2026-12-24",
@@ -43380,7 +43380,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "",
   "institution_name": "美里町",
-  "_purpose": "",
+  "_purpose": "人材育成・雇用,環境・省エネ・SDGs,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199034",
   "_published": "2026-12-24",
@@ -43395,7 +43395,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-02-26",
   "institution_name": "軽米町",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199080",
   "_published": "2026-12-24",
@@ -43408,9 +43408,9 @@
   "title": "送迎車両購入補助金",
   "target_area_search": "神奈川県",
   "subsidy_max_limit": 0,
-  "acceptance_end_datetime": "2027-01-04",
+  "acceptance_end_datetime": "2027-02-01",
   "institution_name": "横須賀市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化,設備投資",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199085",
   "_published": "2026-12-24",
@@ -43423,14 +43423,14 @@
   "title": "飯塚市福祉サービス事業所等燃料費等高騰対策支援事業（障がい福祉サービス）",
   "target_area_search": "福岡県",
   "subsidy_max_limit": 0,
-  "acceptance_end_datetime": "2026-12-24",
+  "acceptance_end_datetime": "2027-02-10",
   "institution_name": "飯塚市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199082",
   "_published": "2026-12-24",
   "_src": "jnet21",
-  "active": false
+  "active": true
  },
  "jn-199083": {
   "first_seen": "2026-12-25",
@@ -43440,7 +43440,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-02-05",
   "institution_name": "伊勢市",
-  "_purpose": "",
+  "_purpose": "地域活性化,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199083",
   "_published": "2026-12-24",
@@ -43453,14 +43453,14 @@
   "title": "高槻市第6次医療施設等物価高対策支援金のご案内",
   "target_area_search": "大阪府",
   "subsidy_max_limit": 0,
-  "acceptance_end_datetime": "2026-12-22",
+  "acceptance_end_datetime": "2027-02-26",
   "institution_name": "高槻市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199086",
   "_published": "2026-12-24",
   "_src": "jnet21",
-  "active": false
+  "active": true
  },
  "jn-199089": {
   "first_seen": "2026-12-25",
@@ -43470,7 +43470,7 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-03-31",
   "institution_name": "滑川市",
-  "_purpose": "",
+  "_purpose": "経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199089",
   "_published": "2026-12-24",
@@ -43485,10 +43485,620 @@
   "subsidy_max_limit": 0,
   "acceptance_end_datetime": "2027-02-12",
   "institution_name": "伊賀市",
-  "_purpose": "",
+  "_purpose": "地域活性化,経営改善・経営強化",
   "_industry": "",
   "_url": "https://j-net21.smrj.go.jp/snavi/articles/199088",
   "_published": "2026-12-24",
+  "_src": "jnet21",
+  "active": true
+ },
+ "a0WfQ000004kR2vUAE": {
+  "first_seen": "2026-12-26",
+  "acceptance_end_datetime": "2027-03-05T14:59:00.000Z",
+  "acceptance_start_datetime": "2026-12-24T15:00:00.000Z",
+  "id": "a0WfQ000004kR2vUAE",
+  "institution_name": null,
+  "name": "S-00010190",
+  "subsidy_max_limit": 0,
+  "target_area_search": "東京都",
+  "target_number_of_employees": "従業員数の制約なし",
+  "title": "【事前相談分】令和９年度診療所診療情報デジタル推進事業（電子カルテシステムの整備）",
+  "_industry": "医療、福祉",
+  "_purpose": "新たな事業を行いたい",
+  "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004kR2vUAE",
+  "_catch": null,
+  "active": true
+ },
+ "a0WfQ000004SP1BUAW": {
+  "first_seen": "2026-12-26",
+  "acceptance_end_datetime": "2027-03-05T14:59:00.000Z",
+  "acceptance_start_datetime": "2026-12-24T15:00:00.000Z",
+  "id": "a0WfQ000004SP1BUAW",
+  "institution_name": null,
+  "name": "S-00010121",
+  "subsidy_max_limit": 0,
+  "target_area_search": "東京都",
+  "target_number_of_employees": "従業員数の制約なし",
+  "title": "【事前相談分】令和９年度病院診療情報デジタル推進事業（電子カルテシステムの整備）",
+  "_industry": "医療、福祉",
+  "_purpose": "新たな事業を行いたい",
+  "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004SP1BUAW",
+  "_catch": null,
+  "active": true
+ },
+ "a0WfQ000004gVI3UAM": {
+  "first_seen": "2026-12-26",
+  "acceptance_end_datetime": "2027-01-27T08:00:00.000Z",
+  "acceptance_start_datetime": "2026-12-25T00:00:00.000Z",
+  "id": "a0WfQ000004gVI3UAM",
+  "institution_name": null,
+  "name": "S-00010173",
+  "subsidy_max_limit": 7000000,
+  "target_area_search": "茨城県 / 栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 山梨県",
+  "target_number_of_employees": "従業員数の制約なし",
+  "title": "令和９年１月募集　サイバーセキュリティ緊急対策促進助成金",
+  "_industry": "建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+  "_purpose": "安全・防災対策支援がほしい",
+  "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004gVI3UAM",
+  "_catch": "中小企業等のサイバーセキュリティ対策を実施するための設備等の導入を支援する助成金",
+  "active": true
+ },
+ "a0WfQ000004gVI2UAM": {
+  "first_seen": "2026-12-26",
+  "acceptance_end_datetime": "2027-01-27T08:00:00.000Z",
+  "acceptance_start_datetime": "2026-12-25T00:00:00.000Z",
+  "id": "a0WfQ000004gVI2UAM",
+  "institution_name": null,
+  "name": "S-00010172",
+  "subsidy_max_limit": 5000000,
+  "target_area_search": "茨城県 / 栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 山梨県",
+  "target_number_of_employees": "従業員数の制約なし",
+  "title": "令和９年１月募集　緊急強化BCP実践促進助成金",
+  "_industry": "建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+  "_purpose": "安全・防災対策支援がほしい",
+  "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004gVI2UAM",
+  "_catch": "自然災害等の不足の事態に備え、都内中小企業が策定したBCPに基づく危機管理対策を促進する助成金",
+  "active": true
+ },
+ "a0WfQ000004gVI1UAM": {
+  "first_seen": "2026-12-26",
+  "acceptance_end_datetime": "2027-01-27T08:00:00.000Z",
+  "acceptance_start_datetime": "2026-12-25T00:00:00.000Z",
+  "id": "a0WfQ000004gVI1UAM",
+  "institution_name": null,
+  "name": "S-00010171",
+  "subsidy_max_limit": 10000000,
+  "target_area_search": "茨城県 / 栃木県 / 群馬県 / 埼玉県 / 千葉県 / 東京都 / 神奈川県 / 山梨県",
+  "target_number_of_employees": "従業員数の制約なし",
+  "title": "令和９年１月募集　緊急強化BCP実践促進助成金 連携型",
+  "_industry": "建設業 / 製造業 / 電気・ガス・熱供給・水道業 / 情報通信業 / 複合サービス事業 / サービス業（他に分類されないもの） / 分類不能の産業 / 鉱業、採石業、砂利採取業 / 運輸業、郵便業 / 卸売業、小売業 / 金融業、保険業 / 不動産業、物品賃貸業 / 学術研究、専門・技術サービス業 / 宿泊業、飲食サービス業 / 生活関連サービス業、娯楽業 / 教育、学習支援業 / 医療、福祉",
+  "_purpose": "安全・防災対策支援がほしい",
+  "_url": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004gVI1UAM",
+  "_catch": "自然災害等の不足の事態に備え、都内中小企業が策定したBCPに基づく危機管理対策を促進する助成金",
+  "active": true
+ },
+ "jn-199187": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199187",
+  "title": "愛南町海業振興事業支援補助金」の公募を実施します",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-02-26",
+  "institution_name": "愛南町",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199187",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199186": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199186",
+  "title": "中小企業制度資金利子補給金交付制度",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "砥部町",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199186",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199183": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199183",
+  "title": "四国中央市光サービス導入事業補助金（令和8年度）",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-02-28",
+  "institution_name": "四国中央市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199183",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199191": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199191",
+  "title": "宇和島市中小企業者等応援事業補助金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-02-26",
+  "institution_name": "宇和島市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199191",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199194": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199194",
+  "title": "成功報酬型人材紹介サービス利用補助金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-02-28",
+  "institution_name": "松山市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199194",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199196": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199196",
+  "title": "今治タオル物価高騰対応事業費補助金（タオルメーカー用）",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "今治市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199196",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199198": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199198",
+  "title": "今治タオル物価高騰対応事業費補助金（繊維染色事業者用）",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-29",
+  "institution_name": "今治市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199198",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199164": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199164",
+  "title": "補助金・助成金 ：「令和8年度海外展開専門的サポート事業支援補助金について",
+  "target_area_search": "鳥取県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199164",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199199": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199199",
+  "title": "今治タオル物価高騰対応事業費補助金（捺染事業者用）",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-29",
+  "institution_name": "今治市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199199",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199163": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199163",
+  "title": "補助金・助成金 ：「令和8年度海外ビジネス支援補助金について",
+  "target_area_search": "鳥取県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199163",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199200": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199200",
+  "title": "【期間延長しました！】東温市中小零細企業賃上げ応援奨励金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-31",
+  "institution_name": "東温市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199200",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199231": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199231",
+  "title": "（三次募集）収益力・生産性向上推進補助金",
+  "target_area_search": "新潟県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-04",
+  "institution_name": "上越市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199231",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199234": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199234",
+  "title": "：「原油・原材料高対策特別貸付利用者に対する利子補給について",
+  "target_area_search": "宮崎県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-02-26",
+  "institution_name": "延岡市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199234",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199236": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199236",
+  "title": "：「災害対策貸付利子補給補助金及び保証料補助金について",
+  "target_area_search": "宮崎県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-03-15",
+  "institution_name": "延岡市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199236",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199239": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199239",
+  "title": "（三次募集）省エネ設備導入事業補助金",
+  "target_area_search": "新潟県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-04",
+  "institution_name": "上越市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199239",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199155": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199155",
+  "title": "もうかる6次化・農商工連携支援事業（6次産業型）",
+  "target_area_search": "鳥取県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "鳥取県",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199155",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199093": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199093",
+  "title": "北海道リサイクル製品認定支援事業費補助事業",
+  "target_area_search": "北海道",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-03-12",
+  "institution_name": "北海道",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199093",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199167": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199167",
+  "title": "大洲市燃油価格高騰対策事業給付金給付事業について",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "大洲市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199167",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199153": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199153",
+  "title": "ドローン活用による経営力強化・災害対応連携強化事業補助金",
+  "target_area_search": "鳥取県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-02-19",
+  "institution_name": "鳥取県",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199153",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199162": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199162",
+  "title": "松山市企業脱炭素投資促進補助金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "松山市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199162",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199157": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199157",
+  "title": "：「三朝町創業支援補助金について",
+  "target_area_search": "鳥取県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "三朝町",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199157",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199158": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199158",
+  "title": "畜産分野における物価高騰支援事業のご案内（令和7年度補正予算、令和8年度当初予算及び令和8年度補正予算）「1　飼料価格高騰対策支援事業【新設】",
+  "target_area_search": "佐賀県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "佐賀県",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199158",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199165": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199165",
+  "title": "【第3期公募開始】令和8年度（第3期）八幡浜市省　エネルギー対応設備更新等支援事業補助金のご案内",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "八幡浜市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199165",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199175": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199175",
+  "title": "運送業事業者支援給付金について【申請期間：令和9年2月1日～2月26日】",
+  "target_area_search": "大阪府",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "茨木市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199175",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199081": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199081",
+  "title": "【R9年1月29日（金曜日）正午提出締切】令和8年度（2026年度）熊本県外国人介護人材住居借上支援事業費補助金を募集します！",
+  "target_area_search": "熊本県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-29",
+  "institution_name": "熊本県",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199081",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199047": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199047",
+  "title": "別海町電子入札用ICカード等導入支援補助金について",
+  "target_area_search": "北海道",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-03-31",
+  "institution_name": "別海町",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199047",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199168": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199168",
+  "title": "：「松山市オープンイノベーション促進奨励金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-03-31",
+  "institution_name": "松山市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199168",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199170": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199170",
+  "title": "松山市起業家等交流イベント開催支援補助金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "松山市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199170",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199171": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199171",
+  "title": "：「松山市コワーキングスペース利用支援補助金",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "松山市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199171",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199173": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199173",
+  "title": "：「家畜木材敷料購入助成事業のお知らせ",
+  "target_area_search": "岩手県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-29",
+  "institution_name": "岩手町",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199173",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199177": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199177",
+  "title": "宝塚市原油・原材料価格高騰対応信用保証料補助金",
+  "target_area_search": "兵庫県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "宝塚市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199177",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199179": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199179",
+  "title": "飯綱町農業資材等価格高騰対策支援金を交付します！",
+  "target_area_search": "長野県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-01-04",
+  "institution_name": "飯綱町",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199179",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199181": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199181",
+  "title": "松山市人材育成事業補助金制度",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "松山市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199181",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199182": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199182",
+  "title": "～愛媛県の「ひめボス宣言事業所認証制度」の基本認証取得を支援します！～",
+  "target_area_search": "愛媛県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "2027-03-12",
+  "institution_name": "八幡浜市",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199182",
+  "_published": "2026-12-25",
+  "_src": "jnet21",
+  "active": true
+ },
+ "jn-199189": {
+  "first_seen": "2026-12-26",
+  "id": "jn-199189",
+  "title": "令和8年度青森県プロフェッショナル人材誘致促進事業費補助金の申請について",
+  "target_area_search": "青森県",
+  "subsidy_max_limit": 0,
+  "acceptance_end_datetime": "",
+  "institution_name": "青森県",
+  "_purpose": "",
+  "_industry": "",
+  "_url": "https://j-net21.smrj.go.jp/snavi/articles/199189",
+  "_published": "2026-12-25",
   "_src": "jnet21",
   "active": true
  }
