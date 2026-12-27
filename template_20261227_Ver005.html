@@ -23,11 +23,11 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 .b-new{background:var(--new);color:#fff}.b-loc{background:var(--ac);color:#fff}.b-due{border:1px solid var(--warn);color:var(--warn)}
 .cta{background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:14px;margin:18px 0;font-size:14px}
 .prefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:10px 0 18px}.prefs a{display:flex;justify-content:space-between;gap:4px;padding:6px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);text-decoration:none;font-size:14px}.prefs a:hover{border-color:var(--ac)}.prefs small{color:var(--tx2)}
-.cta b{color:var(--ac)}footer{font-size:12px;color:var(--tx2);margin-top:30px}
+.cta b{color:var(--ac)}footer a{color:var(--tx2)}footer{font-size:12px;color:var(--tx2);margin-top:30px}
 .sister{font-size:14px;margin:22px 0 0}.sister a{color:var(--ac)}
 </style></head><body><main>
 <h1>あなたの地域で今使える補助金</h1>
-<p class="sub">国の補助金ポータル（jGrants）と中小機構J-Net21から、国・県・市町村の補助金を毎朝自動で集めています。最終更新：{{UPDATED}}</p>
+<p class="sub">国の補助金ポータル（jGrants）とサイタくんの公開データから、国・県・市町村の補助金を毎朝自動で集めています。最終更新：{{UPDATED}}</p>
 <h2 style="font-size:15px;margin:0">都道府県別のページ<span style="font-weight:400;color:var(--tx2);font-size:12px">（数字は地域限定の件数）</span></h2>
 <nav class="prefs"><!--PREFLINKS--></nav>
 <div class="filters">
@@ -41,7 +41,7 @@ select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--ln);
 <div id="list"></div>
 <div class="cta" id="cta"></div>
 <p class="sister">あわせて使える：<a href="https://nyusatsu.sirabe.jp/">入札情報 新着アラート</a>（国・自治体の入札公告を毎朝更新）</p>
-<footer>出典：デジタル庁「jGrants」公開API、中小機構「J-Net21 支援情報ヘッドライン」。内容・最新の公募要領は必ず各リンク先で確認してください。本サイトは非公式です。</footer>
+<footer>出典：デジタル庁「jGrants」公開API、<a href="https://www.subsidy-support.tech/data">サイタくん（www.subsidy-support.tech）</a>の補助金公開データ（<a href="./license_cdla_permissive_2_0.txt">CDLA-Permissive-2.0</a>、本サイトで抽出・整形）。内容・最新の公募要領は必ず各リンク先で確認してください。本サイトは非公式です。</footer>
 </main>
 <script>
 const DATA=/*DATA*/[];
@@ -58,7 +58,7 @@ function render(){
  $("#count").textContent=`${r.length}件（うち本日の新着 ${r.filter(d=>d.n).length}件）`;
  $("#list").innerHTML=r.map(d=>{const dl=days(d.e);return `<div class="item">${d.n?'<span class="badge b-new">新着</span>':''}${!d.a.includes("全国")?'<span class="badge b-loc">地域限定</span>':''}${dl!==null&&dl<=14?`<span class="badge b-due">締切まで${dl}日</span>`:''}
  <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t)}</a>
- <div class="meta"><span>対象：${esc(d.a.join("・"))}</span>${d.m?`<span>上限 ${Number(d.m).toLocaleString()}円</span>`:''}<span>締切 ${d.e?esc(d.e):"要確認"}</span>${d.i?`<span>業種：${d.i.split('/').length>=15?'全業種':esc(d.i.length>40?d.i.slice(0,40)+'…':d.i)}</span>`:''}${d.o?`<span>${esc(d.o)}</span>`:''}<span>出典：${d.s==='jnet21'?'中小機構 J-Net21':'jGrants'}</span></div></div>`}).join("")||'<p>条件に合う補助金は見つかりませんでした。</p>';
+ <div class="meta"><span>対象：${esc(d.a.join("・"))}</span>${d.m?`<span>上限 ${Number(d.m).toLocaleString()}円</span>`:''}<span>締切 ${d.e?esc(d.e):"要確認"}</span>${d.i?`<span>業種：${d.i.split('/').length>=15?'全業種':esc(d.i.length>40?d.i.slice(0,40)+'…':d.i)}</span>`:''}${d.o?`<span>${esc(d.o)}</span>`:''}<span>出典：${d.s==='saita'?'サイタくん公開データ':'jGrants'}</span></div></div>`}).join("")||'<p>条件に合う補助金は見つかりませんでした。</p>';
  const p=pref||"お住まいの都道府県";
  $("#cta").innerHTML=`<b>${esc(p)}の新着を毎朝受け取る</b><br>${pref?`無料：<a href="rss/${encodeURIComponent(pref)}.xml">RSSで購読</a>　／　`:''}有料版（準備中）：業種と地域を登録すると、合う補助金だけを毎朝メールでお届けします。`;
  const u=new URL(location);pref?u.searchParams.set("pref",pref):u.searchParams.delete("pref");history.replaceState(null,"",u);
